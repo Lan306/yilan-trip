@@ -12,7 +12,7 @@
 <style>
 :root{--paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--yellow:#F6D27A;--sky:#A8D3E6;--green:#B9DAA5;--r:24px;--bw:3px}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav,60px) + 10px)}
 body{font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:var(--bw) solid var(--ink);padding-top:env(safe-area-inset-top,0)}
@@ -21,7 +21,7 @@ nav ul::-webkit-scrollbar{display:none}
 nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);border:var(--bw) solid var(--ink);border-radius:999px;padding:2px 14px;background:var(--paper);font-size:15px}
 nav li:nth-child(4n+1) a{background:var(--yellow)}nav li:nth-child(4n+2) a{background:var(--sky)}nav li:nth-child(4n+3) a{background:var(--green)}nav li:nth-child(4n) a{background:var(--coral)}
 a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:3px}
-main{padding-top:calc(70px + env(safe-area-inset-top,0))}
+main.wrap{padding-top:calc(var(--nav,70px) + 2px)}
 section{margin-top:32px}
 h1{font-size:clamp(30px,9vw,42px);line-height:1.25;font-weight:400}
 h2{font-size:22px;font-weight:400;display:inline-block;background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 18px;margin-bottom:14px}
@@ -251,6 +251,9 @@ function tick(){
  $("#m").textContent=p(Math.floor(df/6e4)%60);$("#s").textContent=p(Math.floor(df/1e3)%60);
 }
 tick();setInterval(tick,1000);apply();
+const fit=()=>document.documentElement.style.setProperty("--nav",$("nav").offsetHeight+"px");
+fit();addEventListener("resize",fit);addEventListener("orientationchange",fit);addEventListener("load",fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
 </html>
